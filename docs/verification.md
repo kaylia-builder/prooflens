@@ -187,3 +187,17 @@ a cancellable five-second return. Workbench return verifies the Card again.
 conflict, fixed with a task-panel override. A separate success-state visual fixture
 is explicitly marked simulated and does not represent an on-chain Badge verdict.
 Previous design-gate findings remain open; this change does not claim a gate pass.
+
+
+## Confirmed identity handoff — 2026-12-05
+
+Official check_badge now returns badge_valid=true and issues=[] for testnet
+Token 1770. Its current Card is 093f1290-ecee-4067-9d38-95ba70f43653.
+Earlier pending-Badge notes above are historical checkpoints.
+
+The workbench now shows an identity confirmation summary and the next order
+action, hides completed registration controls, and remembers only the Card ID.
+Every reload rechecks the server. Identity queries no longer block order startup.
+38 tests pass, including a deliberately stalled verifier and an invalid saved
+Card result that cannot enable the confirmed state. Existing design gate findings
+remain open; no new gate pass is claimed.

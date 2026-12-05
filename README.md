@@ -3,7 +3,8 @@
 Live workbench: [ProofLens on Cloudflare](https://prooflens.jwu326720.workers.dev).
 English/中文, PWA installation, Lucid APIs and persistent D1 order storage are live.
 Agent Registry registration is verified: testnet Token ID **1770**, status **Active**.
-See [the registration record](docs/agent-registration.md); [complete the minted Badge](docs/badge-upgrade.md) before claiming full Badge verification.
+The official checker also confirms the full Badge (`badge_valid: true`, no issues).
+See [the registration record](docs/agent-registration.md) and [Badge verification](docs/badge-upgrade.md).
 
 ## Lucid delivery assurance prototype
 

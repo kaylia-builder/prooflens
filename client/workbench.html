@@ -39,12 +39,18 @@
     <p id="network-status" class="network-status" role="status" hidden>当前离线。显示的订单和确认可能已过期；签名、提交和链上查询已禁用。</p>
     <p id="install-status" class="install-status" role="status" hidden></p>
     <div class="page-heading"><div><p class="eyebrow">Built on Lucid Agents</p><h1 id="workspace-title">Agent 交付验收工作台</h1><p class="hero__lead">最多 1 次重做，交付与处理过程都有记录。</p></div><button class="btn btn--secondary" id="reset" type="button" hidden>新建验收</button></div>
+    <div id="badge-welcome" class="badge-welcome" role="status" aria-live="polite" hidden>
+      <span class="badge-welcome__mark" id="badge-welcome-mark" aria-hidden="true">…</span>
+      <div class="badge-welcome__copy"><h2 id="badge-welcome-title"></h2><p id="badge-welcome-description"></p><span id="badge-welcome-token" class="mono"></span></div>
+      <a id="badge-next" class="btn btn--primary" href="#contract-form" hidden></a>
+      <a class="link" href="#agent-identity">查看身份资料</a>
+    </div>
     <div class="app-frame" data-enter-media>
       <div class="workspace-bar"><span>研究报告 · 验收会话</span><span class="mono" id="order-short">尚未创建订单</span></div>
       <ol class="progress" aria-label="处理进度"><li data-step="0" class="current">购买约定</li><li data-step="1">交付检查</li><li data-step="2">请求重做</li><li data-step="3">证据记录</li></ol>
       <div class="work-grid">
         <div class="agreement-pane"><h2>购买约定</h2>
-          <form id="contract-form">
+          <form id="contract-form" tabindex="-1">
             <label for="topic">研究主题</label><input id="topic" name="topic" value="Agent commerce research" maxlength="300" required>
             <label for="minimumSources">最少来源数量</label><input id="minimumSources" name="minimumSources" type="number" min="1" max="10" value="3" required>
             <label for="cutoff">最早发布日期</label><input id="cutoff" name="cutoff" type="date" value="2026-11-01" required>
@@ -74,7 +80,7 @@
       <div class="wallet-setup"><h3>连接测试网钱包</h3><ol class="setup-list"><li><strong>安装浏览器钱包</strong><p>使用 Chrome 或 Edge，按官方说明安装 Concordium Wallet for Web。</p><a class="link" href="https://docs.concordium.com/en/mainnet/docs/browser-wallet/setup-browser-wallet.html" target="_blank" rel="noopener">打开官方安装说明</a></li><li><strong>创建测试网账户</strong><p>在钱包中选择 Testnet，完成账户设置并领取测试 CCD。</p></li><li><strong>允许本站连接</strong><p>点击连接按钮，在钱包里选择测试网账户。连接本身不提交交易。</p></li></ol><button class="btn btn--primary" id="connect-wallet">连接测试网钱包</button><p id="wallet-status" class="form__status" role="status" aria-live="polite">可以先完成上方验收，再连接钱包。</p><code class="account-address" id="account-address"></code></div>
       <div class="chain-actions">
         <div class="chain-task"><div class="pane-heading"><h3>证据摘要存证</h3><span class="state-tag" id="anchor-tag">未存证</span></div><p>将最终证据的 SHA-256 摘要写入测试网。报告正文与订单管理令牌不上链。</p><div class="hash-field"><span>待存证摘要</span><code id="anchor-hash">完成验收或升级人工处理后生成</code></div><div class="btn-row"><button class="btn btn--secondary" id="anchor" disabled>签名并提交存证</button><button class="btn btn--secondary" id="check-anchor" disabled>查询链上确认</button></div><p class="form__status" id="anchor-status" role="status"></p><a id="anchor-explorer" class="link" target="_blank" rel="noopener" hidden>在测试网浏览器查看交易</a></div>
-        <div class="chain-task"><div class="pane-heading"><h3>Agent Registry 注册</h3><span class="state-tag" id="registration-tag">未注册</span></div><p id="registration-note">先连接钱包。注册需要一个可公开访问的 HTTPS Agent Card 地址。</p><div class="btn-row"><button class="btn btn--secondary" id="prepare-card" disabled>准备注册资料</button><button class="btn btn--secondary" id="register-agent" disabled>在钱包中注册</button></div><div id="registration-result" hidden><a class="link" id="card-url" target="_blank" rel="noopener">查看 Agent Card</a><label for="token-id">注册后获得的 Token ID</label><input id="token-id" inputmode="numeric" pattern="[0-9]+"><button class="btn btn--secondary" id="check-registration">核验注册记录</button></div><p class="form__status" id="registration-status" role="status"></p></div>
+        <div class="chain-task" id="agent-identity"><div class="pane-heading"><h3>Agent Registry 注册</h3><span class="state-tag" id="registration-tag">未注册</span></div><p id="registration-note">先连接钱包。注册需要一个可公开访问的 HTTPS Agent Card 地址。</p><div class="btn-row" id="registration-actions"><button class="btn btn--secondary" id="prepare-card" disabled>准备注册资料</button><button class="btn btn--secondary" id="register-agent" disabled>在钱包中注册</button></div><div id="registration-result" hidden><a class="link" id="card-url" target="_blank" rel="noopener">查看 Agent Card</a><div id="registration-verification"><label for="token-id">注册后获得的 Token ID</label><input id="token-id" inputmode="numeric" pattern="[0-9]+"><button class="btn btn--secondary" id="check-registration">核验注册记录</button></div></div><p class="form__status" id="registration-status" role="status"></p></div>
       </div>
     </div>
     <p class="service-status" id="registry-service">官方测试网服务：尚未查询</p>

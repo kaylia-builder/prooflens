@@ -28,7 +28,7 @@ test('wallet connection prepares automatically; only official verification start
   await $('sign').onclick();await settle();assert.equal(f.signatureCalls,1);assert.equal($('success-panel').hidden,true);assert.equal(f.navigations.length,0);
   assert.equal(JSON.parse(f.values.get('prooflens-badge-session-v2')).transactionHash,'a'.repeat(64));
   f.valid=true;await f.run(2000);assert.equal($('stage-title').textContent,'Badge confirmed');assert.equal($('success-panel').hidden,false);
-  for(let i=0;i<5;i++)await f.run(1000);assert.deepEqual(f.navigations,[`/?badgeCard=${draftId}#wallet`]);
+  for(let i=0;i<5;i++)await f.run(1000);assert.deepEqual(f.navigations,[`/?badgeCard=${draftId}#top`]);
  }finally{f.controller.dispose();}
 });
 test('wallet cancellation never verifies or redirects; saved pending update resumes without another signature',async()=>{
@@ -49,8 +49,29 @@ test('workbench return link rechecks the server and never trusts URL success alo
   Object.assign(globalThis,{document,location:{search:`?badgeCard=${draftId}`},localStorage:{getItem:()=>null,setItem(){}},fetch:async path=>Response.json(path==='/api/config'?{publicKey:'fixture',persistent:true,persistenceBackend:'d1',publicBaseUrl:'https://prooflens.test'}:path==='/api/badge/verify'?{verified,verdict:{token_id:1770,agent_uri:'https://prooflens.test/new-card.json'}}:{cis8004_contract:{index:12802,subindex:0}})});
   await import(`../client/app.mjs?badge-return=${verified}-${Date.now()}`);
   for(let i=0;i<20&&!document.getElementById('registration-status').textContent;i++)await settle();
-  if(verified){assert.equal(document.getElementById('registration-tag').textContent,'Badge confirmed');assert.equal(document.getElementById('token-id').value,'1770');}
-  else{assert.notEqual(document.getElementById('registration-tag').textContent,'Badge confirmed');assert.match(document.getElementById('registration-status').textContent,/not verified/i);}
+  if(verified){assert.equal(document.getElementById('registration-tag').textContent,'Badge confirmed');assert.equal(document.getElementById('token-id').value,'1770');assert.equal(document.getElementById('badge-welcome').classList.contains('confirmed'),true);assert.equal(document.getElementById('registration-actions').hidden,true);assert.equal(document.getElementById('badge-next').textContent,'Start your first order');}
+  else{assert.notEqual(document.getElementById('registration-tag').textContent,'Badge confirmed');assert.match(document.getElementById('registration-status').textContent,/not verified/i);assert.equal(document.getElementById('badge-next').hidden,true);assert.equal(document.getElementById('registration-actions').hidden,false);}
   await settle();
  }}finally{Object.assign(globalThis,previous);}
+});
+
+test('remembered Card rechecks without blocking orders and stale state never becomes confirmed',async()=>{
+ const previous={document:globalThis.document,location:globalThis.location,localStorage:globalThis.localStorage,fetch:globalThis.fetch};
+ const {document}=parseHTML(await readFile('public/assurance/index.html','utf8'));
+ let finishCheck;const pending=new Promise(resolve=>{finishCheck=resolve;});
+ try{
+  Object.assign(globalThis,{document,location:{search:''},localStorage:{getItem:k=>k==='prooflens-badge-card-v1'?draftId:null,setItem(){}},fetch:async path=>{
+   if(path==='/api/badge/verify')return pending;
+   return Response.json(path==='/api/config'?{publicKey:'fixture',persistent:true,publicBaseUrl:'https://prooflens.test'}:{cis8004_contract:{index:12802,subindex:0}});
+  }});
+  await import(`../client/app.mjs?badge-saved=${Date.now()}`);await settle();
+  assert.equal(document.getElementById('create-order').disabled,false);
+  assert.equal(document.getElementById('badge-welcome').hidden,false);
+  assert.equal(document.getElementById('badge-next').hidden,true);
+  assert.notEqual(document.getElementById('registration-tag').textContent,'Badge confirmed');
+  finishCheck(Response.json({verified:false}));await settle();
+  assert.equal(document.getElementById('badge-welcome').classList.contains('confirmed'),false);
+  assert.equal(document.getElementById('registration-actions').hidden,false);
+  assert.equal(document.getElementById('create-order').disabled,false);
+ }finally{Object.assign(globalThis,previous);}
 });

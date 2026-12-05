@@ -33,3 +33,10 @@ main > .hero.workspace{height:auto;min-height:100svh;padding:112px 0 36px}
 #install-app{flex-shrink:0;margin-left:auto}
 @media(max-width:767px){.nav .wrap{gap:8px}.language-toggle{margin-left:0;min-width:60px;padding-inline:10px}#install-app{padding-inline:10px}.brand{font-size:18px;gap:8px}.brand-mark{width:26px;height:26px}}
 @media(max-width:380px){.progress{grid-template-columns:repeat(2,minmax(0,1fr))}.progress li{min-width:0}.progress li:before{flex-shrink:0}}
+
+.badge-welcome{display:flex;align-items:center;gap:20px;border:1px solid #d9dde4;border-radius:8px;padding:24px;margin-bottom:28px;background:#f7f8fa;scroll-margin-top:96px}
+.badge-welcome.confirmed{border-color:#b8d7c3;background:#f1f8f3}
+.badge-welcome__mark{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:#e5ece8;color:#27623f;font-size:21px}
+.badge-welcome__copy{flex:1;min-width:0}.badge-welcome h2{font-size:20px;line-height:1.4;letter-spacing:-.02em}.badge-welcome p{font-size:14px;line-height:1.7;color:#4b5c50;margin-top:6px}.badge-welcome .mono{display:block;margin-top:8px}.badge-welcome>.link{font-size:14px;min-height:44px;display:flex;align-items:center}
+#contract-form,#delivery-body,#agent-identity{scroll-margin-top:96px}
+@media(max-width:767px){.badge-welcome{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:20px}.badge-welcome__mark{align-self:start}.badge-welcome>.btn,.badge-welcome>.link{grid-column:1/-1}.badge-welcome>.link{justify-content:center}.badge-welcome h2{font-size:19px}}

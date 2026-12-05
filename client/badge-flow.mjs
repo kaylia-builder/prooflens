@@ -25,7 +25,7 @@ export function initBadgeFlow({document,window,storage,location,navigator,wallet
   render('confirmed','Badge confirmed','The official testnet checker verified your active Agent, owner, Card URL and hash.');
   const token=result.verdict?.token_id??session?.tokenId??$('token').value;
   $('confirmed-detail').textContent=`Token ID ${token} · Active · Verified by the official checker`;
-  const target=`/?badgeCard=${encodeURIComponent(draft.id)}#wallet`;$('return-link').href=target;
+  const target=`/?badgeCard=${encodeURIComponent(draft.id)}#top`;$('return-link').href=target;
   let remaining=5;const tick=()=>{if(navigator.onLine===false)return;$('countdown').textContent=`Returning to your workbench in ${remaining} seconds…`;if(remaining===0){navigate(target);return;}remaining--;redirectTimer=setTimer(tick,1000);};tick();
  }
  async function check(auto=false){if(checking||confirmed||!draft)return;checking=true;controls();const version=epoch;

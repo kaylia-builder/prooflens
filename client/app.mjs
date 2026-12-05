@@ -8,6 +8,8 @@ const eventNames = { CONTRACT_AGREED: "购买约定已固定", REPORT_DELIVERED:
   REWORK_REQUESTED: "买家已请求重做", REWORK_DELIVERED: "重做报告已检查" };
 let config, access, proof, wallet, walletModule, manifest, pendingAnchor, draft, prepared;
 let busy = false;
+let verifiedBadge = false;
+const badgeStorageKey = "prooflens-badge-card-v1";
 const storageKey = "prooflens-assurance-order-v1";
 const text = (id, value) => localizeText($(id), value);
 $("language-toggle").addEventListener("click", () => {
@@ -74,13 +76,14 @@ function updateControls() {
   for (const id of ["topic", "minimumSources", "cutoff"]) $(id).disabled = Boolean(access) || busy;
   $("reset").disabled = busy;
   $("reset").hidden = !access;
+  if (verifiedBadge) badgeNextStep();
   $("verify-proof").disabled = busy || !proof;
   $("download-proof").disabled = busy || !proof;
   $("connect-wallet").disabled = busy || !config;
   $("anchor").disabled = busy || !manifest || !wallet || Boolean(pendingAnchor);
   $("check-anchor").disabled = busy || !pendingAnchor;
-  $("prepare-card").disabled = busy || !wallet || !config?.publicBaseUrl;
-  $("register-agent").disabled = busy || !prepared || !wallet;
+  $("prepare-card").disabled = busy || verifiedBadge || !wallet || !config?.publicBaseUrl;
+  $("register-agent").disabled = busy || verifiedBadge || !prepared || !wallet;
   $("check-registration").disabled = busy || !draft;
   const offline = globalThis.navigator?.onLine === false;
   $("network-status").hidden = !offline;
@@ -261,26 +264,54 @@ $("check-registration").addEventListener("click", () => action($("check-registra
   } else message("registration-status", "注册记录未匹配，请检查 Token ID 和交易状态。", true);
 }));
 
+function badgeNextStep() {
+  text("badge-next", access ? "继续当前验收" : "开始第一笔验收");
+  text("badge-welcome-description", access ? "身份设置已完成。继续当前订单，检查交付与证据。" : "身份设置已完成。下一步，约定报告要求并体验交付验收。");
+  $("badge-next").href = access ? "#delivery-body" : "#contract-form";
+}
+$("badge-next").addEventListener("click", () => {
+  const target = $(access ? "delivery-body" : "contract-form");
+  target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true });
+});
+async function restoreBadge() {
+  const requested = new URLSearchParams(location.search || "").get("badgeCard");
+  let saved;
+  try { saved = localStorage.getItem(badgeStorageKey); } catch {}
+  const badgeCard = requested || saved;
+  if (!badgeCard || !/^[a-f0-9-]{36}$/i.test(badgeCard)) return;
+  $("badge-welcome").hidden = false;
+  text("badge-welcome-title", "正在核验 Agent 身份");
+  text("badge-welcome-description", "正在查询测试网记录，你可以同时使用下方工作台。");
+  try {
+    const result = await api("/api/badge/verify", { id: badgeCard });
+    if (result.verified !== true) throw new Error("Badge 尚未核验通过，请返回确认页面检查。");
+    verifiedBadge = true; draft = { id: badgeCard }; prepared = undefined;
+    try { localStorage.setItem(badgeStorageKey, badgeCard); } catch {}
+    $("badge-welcome").classList.add("confirmed"); $("badge-welcome-mark").textContent = "✓";
+    text("badge-welcome-title", "Agent 身份已确认");
+    $("badge-welcome-token").textContent = `Concordium Testnet · Token ${result.verdict.token_id}`;
+    $("badge-next").hidden = false; badgeNextStep();
+    text("registration-tag", "Badge 已确认"); $("registration-tag").classList.add("good");
+    $("registration-result").hidden = false;
+    $("registration-actions").hidden = true; $("registration-verification").hidden = true;
+    $("token-id").value = String(result.verdict.token_id); $("card-url").href = result.verdict.agent_uri;
+    text("registration-note", "官方检查器已核验当前 Agent、持有人与公开资料。");
+    message("registration-status", "身份注册已完成，无需重复注册。钱包仅在签署新交易时需要连接。");
+  } catch (error) {
+    text("badge-welcome-title", "身份确认暂不可用");
+    text("badge-welcome-description", "本次未能确认身份状态。可以继续验收，稍后刷新重试。");
+    message("registration-status", explain(error), true);
+  }
+  updateControls();
+}
+
 async function boot() {
   try {
     config = await api("/api/config");
     text("persistence-state", config.persistenceBackend === "d1" ? "订单保存在云数据库，签名密钥由服务端配置" : config.persistent ? "订单与签名密钥已启用本地持久化" : "当前会话使用临时存储");
     if (!config.publicBaseUrl) text("registration-note", "当前为本地运行。钱包连接与摘要存证可用；注册资料需公开 HTTPS 部署。");
-    const badgeCard = new URLSearchParams(location.search || "").get("badgeCard");
-    if (badgeCard && /^[a-f0-9-]{36}$/i.test(badgeCard)) {
-      try {
-        const result = await api("/api/badge/verify", { id: badgeCard });
-        if (result.verified === true) {
-          draft = { id: badgeCard };
-          text("registration-tag", "Badge 已确认"); $("registration-tag").classList.add("good");
-          $("registration-result").hidden = false;
-          $("token-id").value = String(result.verdict.token_id);
-          $("card-url").href = result.verdict.agent_uri;
-          text("registration-note", "官方检查器已核验当前 Agent、持有人与公开资料。");
-          message("registration-status", "Badge 已确认。你可以继续使用工作台。");
-        } else message("registration-status", "Badge 尚未核验通过，请返回确认页面检查。", true);
-      } catch (error) { message("registration-status", explain(error), true); }
-    }
+    // Recheck saved identity independently so the order flow never waits for the registry.
+    void restoreBadge();
     const previous = localStorage.getItem(storageKey);
     if (previous) {
       try {

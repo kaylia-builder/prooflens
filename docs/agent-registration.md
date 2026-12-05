@@ -23,6 +23,7 @@ verification API then queried the official Registry service and matched owner,
 Active status, Agent Card URL and exact metadata hash to the prepared draft.
 The workbench showed Registration verified after entering the recovered token ID.
 
-Full Badge binding and conformance verification remain incomplete. This record
-proves Agent Registry registration; it does not claim payment settlement,
+The minted-token Card update is now complete. Official `check_badge` returned
+`badge_valid: true` with no issues on 2026-12-05. See [Badge verification](badge-upgrade.md).
+This record does not claim payment settlement,
 verified counterparty identity, or factual validation of delivered reports.

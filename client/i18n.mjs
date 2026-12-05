@@ -93,6 +93,17 @@ export const translations = {
   "协调服务公钥已改变，请保留旧证据并核对服务配置": "The coordinator key changed. Keep the previous evidence and check the service configuration.",
   "证据签名验证失败": "Evidence signature verification failed",
   "输入格式有误，请检查字段。": "Invalid input. Check the fields and try again.",
+  "查看身份资料": "View identity",
+  "Agent 身份已确认": "Your Agent identity is confirmed",
+  "正在核验 Agent 身份": "Checking your Agent identity",
+  "正在查询测试网记录，你可以同时使用下方工作台。": "Checking the testnet record. Your workbench is ready to use below.",
+  "身份设置已完成。下一步，约定报告要求并体验交付验收。": "Identity setup is complete. Set your report requirements and try delivery assurance next.",
+  "身份设置已完成。继续当前订单，检查交付与证据。": "Identity setup is complete. Continue your order to review delivery and evidence.",
+  "开始第一笔验收": "Start your first order",
+  "继续当前验收": "Continue your order",
+  "身份注册已完成，无需重复注册。钱包仅在签署新交易时需要连接。": "Identity registration is complete. Connect your wallet when you need to sign a new transaction.",
+  "身份确认暂不可用": "Identity confirmation unavailable",
+  "本次未能确认身份状态。可以继续验收，稍后刷新重试。": "We could not confirm your identity this time. Continue your order and refresh to retry later.",
 };
 
 let locale = "en";
