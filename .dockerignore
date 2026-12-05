@@ -1,0 +1,9 @@
+.git
+.env
+.prooflens
+.taste-skill
+node_modules
+artifacts
+dist
+.dev.vars*
+.wrangler

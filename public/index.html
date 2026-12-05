@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ProofLens local MVP: a simulated x402 payment firewall for AI agents."
+    />
+    <title>ProofLens · Agent Payment Firewall</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header shell">
+      <a class="brand" href="#top" aria-label="ProofLens home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span>
+        </span>
+        <span>ProofLens</span>
+      </a>
+      <div class="status-strip" aria-label="Demo status">
+        <span class="live-dot"></span>
+        Local simulation
+      </div>
+    </header>
+
+    <main id="top" class="shell">
+      <section class="hero">
+        <div class="eyebrow">AGENT PAYMENT FIREWALL</div>
+        <h1>Your agent can pay.<br /><span>It cannot cross the line.</span></h1>
+        <p class="hero-copy">
+          ProofLens intercepts an x402 payment request, checks deterministic spending policy,
+          and emits an integrity-protected decision receipt before any authorization is created.
+        </p>
+
+        <div class="scope-pills" aria-label="MVP scope">
+          <span>No hardware required</span>
+          <span>No real funds</span>
+          <span>x402 v2 shape</span>
+          <span>Concordium-ready</span>
+        </div>
+      </section>
+
+      <section class="demo-grid" aria-label="ProofLens demo">
+        <div class="control-column">
+          <article class="panel policy-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="step-label">01 · POLICY</span>
+                <h2>Agent boundaries</h2>
+              </div>
+              <span class="policy-id" id="policy-id">loading…</span>
+            </div>
+
+            <div class="policy-metrics">
+              <div class="metric">
+                <span class="metric-label">Per payment</span>
+                <strong id="policy-limit">—</strong>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Allowed purposes</span>
+                <strong id="policy-purposes">—</strong>
+              </div>
+            </div>
+
+            <div class="policy-note">
+              <span aria-hidden="true">i</span>
+              LLMs may suggest a purchase. Only deterministic code can authorize it.
+            </div>
+          </article>
+
+          <article class="panel request-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="step-label">02 · PAYMENT REQUIRED</span>
+                <h2>Choose an agent request</h2>
+              </div>
+              <span class="protocol-badge">x402 v2</span>
+            </div>
+
+            <div class="scenario-list" id="scenario-list" aria-label="Demo scenarios"></div>
+
+            <div class="request-preview">
+              <div class="request-row">
+                <span>Resource</span>
+                <strong id="request-resource">—</strong>
+              </div>
+              <div class="request-row">
+                <span>Amount</span>
+                <strong id="request-amount">—</strong>
+              </div>
+              <div class="request-row">
+                <span>Purpose</span>
+                <strong id="request-purpose">—</strong>
+              </div>
+              <div class="request-row">
+                <span>Network</span>
+                <strong id="request-network">—</strong>
+              </div>
+            </div>
+
+            <button class="decision-button" id="run-button" type="button" disabled>
+              <span>Run policy check</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+
+        <article class="panel outcome-panel" id="outcome-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step-label">03 · DECISION RECEIPT</span>
+              <h2>Policy verdict</h2>
+            </div>
+            <span class="receipt-mode">SIMULATION</span>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <div class="radar" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <h3>Waiting for a request</h3>
+            <p>Select a scenario and run the deterministic policy check.</p>
+          </div>
+
+          <div class="result-state hidden" id="result-state">
+            <div class="verdict-card" id="verdict-card">
+              <div class="verdict-icon" id="verdict-icon" aria-hidden="true"></div>
+              <div>
+                <span class="verdict-kicker" id="verdict-kicker">DECISION</span>
+                <h3 id="verdict-title">—</h3>
+                <p id="verdict-summary">—</p>
+              </div>
+            </div>
+
+            <div class="reason-list" id="reason-list"></div>
+
+            <div class="receipt-card">
+              <div class="receipt-header">
+                <div>
+                  <span>Authorization Receipt</span>
+                  <strong id="decision-id">—</strong>
+                </div>
+                <span class="integrity-badge" id="integrity-badge">Not verified</span>
+              </div>
+
+              <dl class="receipt-fields">
+                <div>
+                  <dt>Request hash</dt>
+                  <dd id="request-hash">—</dd>
+                </div>
+                <div>
+                  <dt>Policy hash</dt>
+                  <dd id="policy-hash">—</dd>
+                </div>
+                <div>
+                  <dt>Funds moved</dt>
+                  <dd id="funds-moved">—</dd>
+                </div>
+                <div>
+                  <dt>Concordium status</dt>
+                  <dd id="concordium-status">—</dd>
+                </div>
+              </dl>
+
+              <div class="receipt-actions">
+                <button class="secondary-button" id="verify-button" type="button">
+                  Verify integrity
+                </button>
+                <button class="text-button" id="toggle-json" type="button" aria-expanded="false">
+                  View JSON
+                </button>
+              </div>
+
+              <pre class="json-view hidden" id="json-view"></pre>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="flow-section" aria-label="How the demo works">
+        <div class="section-heading">
+          <span class="step-label">THE END-TO-END PATH</span>
+          <h2>One request. One deterministic verdict.</h2>
+        </div>
+        <ol class="flow-list">
+          <li>
+            <span>1</span>
+            <div><strong>Agent asks</strong><small>Requests a protected resource</small></div>
+          </li>
+          <li>
+            <span>2</span>
+            <div><strong>Merchant responds</strong><small>Returns x402 PaymentRequired</small></div>
+          </li>
+          <li>
+            <span>3</span>
+            <div><strong>ProofLens decides</strong><small>Checks amount and purpose</small></div>
+          </li>
+          <li>
+            <span>4</span>
+            <div><strong>Receipt records</strong><small>Signs the approve/block result</small></div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <span>ProofLens MVP · Hackathon build</span>
+      <span>All settlement is simulated. No wallet or private key is used.</span>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

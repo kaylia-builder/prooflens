@@ -1,0 +1,13 @@
+.DS_Store
+.env
+*.env
+coverage/
+node_modules/
+.prooflens/
+artifacts/
+.taste-skill/
+dist/
+
+.wrangler/
+.dev.vars
+.dev.vars.*

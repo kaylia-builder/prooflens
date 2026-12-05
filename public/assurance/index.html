@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="ProofLens · Agent 交付验收工作台">ProofLens · Agent delivery assurance</title>
+  <meta data-i18n-content="为 Lucid Agent 约定交付标准，检查报告，处理重做，并用 Concordium 测试网记录证据摘要。" name="description" content="Set delivery requirements for Lucid agents, evaluate reports, request rework, and anchor evidence on Concordium testnet.">
+  <meta name="page-type" content="software"><meta name="site-kind" content="software">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ProofLens">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/workbench/icons/apple-touch-icon.png">
+  <meta data-i18n-content="ProofLens · Agent 交付验收" property="og:title" content="ProofLens · Delivery assurance">
+  <meta data-i18n-content="从购买约定到重做结果，每一步都有可核验的记录。" property="og:description" content="A verifiable record from agreed requirements to rework and acceptance.">
+  <meta property="og:type" content="website"><meta property="og:image" content="/workbench/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/workbench/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/workbench/assets/system.css">
+  <link rel="stylesheet" href="/workbench/assets/motion/motion.css">
+  <link rel="stylesheet" href="/workbench/styles.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+<!-- Software workbench. White-link-blue / Mona + Geist Mono. Functional app layout; no marketing sections or decorative scenes. -->
+<header class="nav"><div class="wrap">
+  <a data-i18n="跳到工作台" class="skip-link" href="#top">Skip to workbench</a>
+  <a data-i18n-aria-label="ProofLens 工作台" class="brand" href="#top" aria-label="ProofLens workbench"><span class="brand-mark" aria-hidden="true">P</span>ProofLens</a>
+  <nav data-i18n-aria-label="主导航" aria-label="Main navigation"><a data-i18n="验收工作台" href="#top" aria-current="page">Workbench</a><a data-i18n="钱包与身份" href="#wallet">Wallet &amp; identity</a></nav>
+  <span class="network-label">Concordium · Testnet</span>
+  <button data-i18n="安装" id="install-app" class="btn btn--secondary install-app" type="button">Install</button>
+  <button id="language-toggle" class="btn btn--secondary language-toggle" type="button" aria-label="Switch to Chinese">中文</button>
+</div></header>
+<main id="top">
+  <section class="hero workspace" data-enter="" aria-labelledby="workspace-title"><div class="wrap">
+    <p data-i18n="当前离线。显示的订单和确认可能已过期；签名、提交和链上查询已禁用。" id="network-status" class="network-status" role="status" hidden>Offline. Displayed orders and confirmations may be outdated. Signing, submission and chain queries are disabled.</p>
+    <p id="install-status" class="install-status" role="status" hidden></p>
+    <div class="page-heading"><div><p class="eyebrow">Built on Lucid Agents</p><h1 data-i18n="Agent 交付验收工作台" id="workspace-title">Agent delivery assurance</h1><p data-i18n="最多 1 次重做，交付与处理过程都有记录。" class="hero__lead">One rework attempt. A signed record of delivery and resolution.</p></div><button data-i18n="新建验收" class="btn btn--secondary" id="reset" type="button" hidden>New order</button></div>
+    <div class="app-frame" data-enter-media="">
+      <div class="workspace-bar"><span data-i18n="研究报告 · 验收会话">Research report · Acceptance session</span><span data-i18n="尚未创建订单" class="mono" id="order-short">No order yet</span></div>
+      <ol data-i18n-aria-label="处理进度" class="progress" aria-label="Order progress"><li data-i18n="购买约定" data-step="0" class="current">Requirements</li><li data-i18n="交付检查" data-step="1">Delivery check</li><li data-i18n="请求重做" data-step="2">Rework</li><li data-i18n="证据记录" data-step="3">Evidence</li></ol>
+      <div class="work-grid">
+        <div class="agreement-pane"><h2 data-i18n="购买约定">Requirements</h2>
+          <form id="contract-form">
+            <label data-i18n="研究主题" for="topic">Research topic</label><input id="topic" name="topic" value="Agent commerce research" maxlength="300" required>
+            <label data-i18n="最少来源数量" for="minimumSources">Minimum sources</label><input id="minimumSources" name="minimumSources" type="number" min="1" max="10" value="3" required>
+            <label data-i18n="最早发布日期" for="cutoff">Publication cutoff</label><input id="cutoff" name="cutoff" type="date" value="2026-11-01" required>
+            <p class="field-error" id="contract-error" role="alert"></p>
+            <button data-i18n="开始验收" class="btn btn--primary" id="create-order" type="submit">Create order</button>
+          </form>
+        </div>
+        <div class="delivery-pane"><div class="pane-heading"><h2 data-i18n="Agent 交付">Agent delivery</h2><span data-i18n="等待约定" class="state-tag" id="state-tag">Awaiting requirements</span></div>
+          <div class="delivery-body" id="delivery-body"><div class="empty-state"><div class="document-mark" aria-hidden="true"><span></span><span></span><span></span></div><h3 data-i18n="先约定，再验收。">Agree first. Then evaluate.</h3><p data-i18n="创建订单后，演示卖家会提交一份来源不足、日期过旧的报告。">Create an order to check a demo report with too few sources and an outdated publication date.</p></div></div>
+          <div class="assessment" id="assessment" hidden></div>
+          <div class="delivery-actions"><button data-i18n="等待创建订单" class="btn btn--primary" id="next-action" type="button" disabled>Create an order first</button><span data-i18n="卖家使用确定性演示数据" id="seller-label">Seller uses deterministic demo data</span></div>
+          <p class="form__status" id="action-status" role="status" aria-live="polite"></p>
+        </div>
+        <aside class="evidence-pane" aria-labelledby="evidence-title"><h2 data-i18n="证据记录" id="evidence-title">Evidence</h2>
+          <ol id="event-list" class="event-list"><li data-i18n="约定确认后开始记录" class="empty-event">Events appear after the order is created</li></ol>
+          <div class="proof-summary"><span data-i18n="证据完整性">Evidence integrity</span><strong data-i18n="尚未生成" id="proof-status">Not generated</strong><code id="proof-hash">—</code></div>
+          <div class="evidence-actions"><button data-i18n="核验证据" class="btn btn--secondary" id="verify-proof" disabled>Verify signature</button><button data-i18n="导出证据" class="btn btn--secondary" id="download-proof" disabled>Export evidence</button></div>
+          <p data-i18n="协调服务签名，仅校验声明元数据。报告事实未核实，支付尚未接入。" class="scope-note">Coordinator-signed evidence. Declared metadata only; facts are not verified. Payments are not connected.</p>
+        </aside>
+      </div>
+    </div>
+    <div class="workspace-foot"><span data-i18n="正在连接服务" id="persistence-state">Connecting to service</span><a data-i18n="连接钱包，准备测试网存证" class="link" href="#wallet">Connect a wallet to anchor evidence</a></div>
+  </div></section>
+  <section class="wallet-section" id="wallet" aria-labelledby="wallet-title"><div class="wrap">
+    <div class="page-heading"><div><p class="eyebrow">Concordium Testnet</p><h2 data-i18n="钱包、身份与链上证据" id="wallet-title">Wallet, identity &amp; on-chain evidence</h2><p data-i18n="签名由钱包完成，ProofLens 不接收你的私钥。">Your wallet signs transactions. ProofLens never receives your private keys.</p></div><span data-i18n="钱包未连接" class="connection-tag" id="connection-tag">Wallet not connected</span></div>
+    <div class="wallet-grid">
+      <div class="wallet-setup"><h3 data-i18n="连接测试网钱包">Connect testnet wallet</h3><ol class="setup-list"><li><strong data-i18n="安装浏览器钱包">Install the browser wallet</strong><p data-i18n="使用 Chrome 或 Edge，按官方说明安装 Concordium Wallet for Web。">Install Concordium Wallet for Web in Chrome or Edge using the official guide.</p><a data-i18n="打开官方安装说明" class="link" href="https://docs.concordium.com/en/mainnet/docs/browser-wallet/setup-browser-wallet.html" target="_blank" rel="noopener">Open wallet setup guide</a></li><li><strong data-i18n="创建测试网账户">Create a testnet account</strong><p data-i18n="在钱包中选择 Testnet，完成账户设置并领取测试 CCD。">Select Testnet in your wallet, create an account, and request test CCD.</p></li><li><strong data-i18n="允许本站连接">Authorize this site</strong><p data-i18n="点击连接按钮，在钱包里选择测试网账户。连接本身不提交交易。">Connect and select your testnet account in the wallet. Connecting does not submit a transaction.</p></li></ol><button data-i18n="连接测试网钱包" class="btn btn--primary" id="connect-wallet">Connect testnet wallet</button><p data-i18n="可以先完成上方验收，再连接钱包。" id="wallet-status" class="form__status" role="status" aria-live="polite">You can complete the delivery check before connecting a wallet.</p><code class="account-address" id="account-address"></code></div>
+      <div class="chain-actions">
+        <div class="chain-task"><div class="pane-heading"><h3 data-i18n="证据摘要存证">Anchor evidence</h3><span data-i18n="未存证" class="state-tag" id="anchor-tag">Not anchored</span></div><p data-i18n="将最终证据的 SHA-256 摘要写入测试网。报告正文与订单管理令牌不上链。">Record the final evidence hash on testnet. Report content and order access tokens stay off chain.</p><div class="hash-field"><span data-i18n="待存证摘要">Evidence hash</span><code data-i18n="完成验收或升级人工处理后生成" id="anchor-hash">Available after acceptance or escalation</code></div><div class="btn-row"><button data-i18n="签名并提交存证" class="btn btn--secondary" id="anchor" disabled>Sign &amp; anchor</button><button data-i18n="查询链上确认" class="btn btn--secondary" id="check-anchor" disabled>Check confirmation</button></div><p class="form__status" id="anchor-status" role="status"></p><a data-i18n="在测试网浏览器查看交易" id="anchor-explorer" class="link" target="_blank" rel="noopener" hidden>View testnet transaction</a></div>
+        <div class="chain-task"><div class="pane-heading"><h3 data-i18n="Agent Registry 注册">Agent Registry</h3><span data-i18n="未注册" class="state-tag" id="registration-tag">Not registered</span></div><p data-i18n="先连接钱包。注册需要一个可公开访问的 HTTPS Agent Card 地址。" id="registration-note">Connect your wallet first. Registration requires a publicly accessible HTTPS Agent Card.</p><div class="btn-row"><button data-i18n="准备注册资料" class="btn btn--secondary" id="prepare-card" disabled>Prepare Agent Card</button><button data-i18n="在钱包中注册" class="btn btn--secondary" id="register-agent" disabled>Sign registration</button></div><div id="registration-result" hidden><a data-i18n="查看 Agent Card" class="link" id="card-url" target="_blank" rel="noopener">View Agent Card</a><label data-i18n="注册后获得的 Token ID" for="token-id">Registered token ID</label><input id="token-id" inputmode="numeric" pattern="[0-9]+"><button data-i18n="核验注册记录" class="btn btn--secondary" id="check-registration">Verify registration</button></div><p class="form__status" id="registration-status" role="status"></p></div>
+      </div>
+    </div>
+    <p data-i18n="官方测试网服务：尚未查询" class="service-status" id="registry-service">Testnet Registry: not checked</p>
+  </div></section>
+</main>
+<footer class="app-footer"><div class="wrap"><span>ProofLens · Concordium Trusted Agents Hackathon</span><a class="link" href="https://github.com/daydreamsai/lucid-agents" target="_blank" rel="noopener">Lucid Agents · MIT</a></div></footer>
+<script type="module" src="/workbench/assets/motion/motion.js"></script>
+<script type="module" src="/workbench/app.js"></script>
+</body></html>

@@ -1,0 +1,43 @@
+{
+  "name": "prooflens-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ProofLens payment policy demo and Lucid-based delivery assurance prototype.",
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test",
+    "start:lucid": "node scripts/build-client.mjs && node lucid-server.mjs",
+    "build": "node scripts/build-client.mjs",
+    "check:testnet": "node scripts/check-testnet.mjs",
+    "demo:lucid": "node scripts/lucid-demo.mjs",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "dev:cloudflare": "wrangler dev",
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@concordium/browser-wallet-api-helpers": "3.3.0",
+    "@concordium/web-sdk": "12.1.0",
+    "@hono/node-server": "2.1.11",
+    "@lucid-agents/core": "5.0.0",
+    "@lucid-agents/hono": "1.0.2",
+    "@lucid-agents/http": "4.0.0",
+    "hono": "4.13.23",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "hono": "$hono",
+    "zod": "$zod",
+    "ws": "8.23.1",
+    "uuid": "11.1.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "linkedom": "0.18.15",
+    "wrangler": "4.171.0"
+  }
+}
