@@ -164,3 +164,16 @@ Agent Card URL and matching metadata hash. Public verification returned
 verified=true, and the browser workbench showed Registration verified.
 See [the registration record](agent-registration.md). Earlier pending-registration
 notes above describe prior checkpoints. Full Badge verification is still pending.
+
+## Badge update preparation and source publication — 2026-12-05
+
+Official check_badge found that the pre-mint Card lacks the minted tokenAddress.
+Added a separate immutable-card upgrade flow using build_agent_badge and
+build_set_agent_uri. Live API preparation passed without a wallet submission.
+Added wrong-owner, changed-byte, stale-verdict and wrong-contract tests; 33 tests
+passed. The metadata update and final badge verdict still require the owner.
+
+Published https://github.com/kaylia-builder/prooflens after scanning the source
+for private-key blocks and GitHub credentials; excluded .dev.vars, .prooflens,
+Wrangler state and local artifacts. The English demo script uses the public
+workbench and actual chain records. A final video recording remains outstanding.

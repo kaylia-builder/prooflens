@@ -33,7 +33,7 @@ served card bytes before asking the wallet to sign.
 
 The owner has a connected testnet wallet. A wallet-signed RegisterData transaction
 has been finalized and independently verified; see [the live anchor record](testnet-anchor.md).
-Agent NFT registration is verified: Token ID **1770**, token address `JyP9YJYNJTC6BPuSRY5yV`, status **Active**. See [the registration record](agent-registration.md). Full Badge binding and verification remain pending. The [public HTTPS workbench](https://prooflens.jwu326720.workers.dev) is live on Cloudflare Workers with D1 persistence. A public repository and a final screen recording are still required. Do not submit invented links.
+Agent NFT registration is verified: Token ID **1770**, token address `JyP9YJYNJTC6BPuSRY5yV`, status **Active**. See [the registration record](agent-registration.md). Full Badge binding and verification remain pending. The [public HTTPS workbench](https://prooflens.jwu326720.workers.dev) is live on Cloudflare Workers with D1 persistence. The [public source repository](https://github.com/kaylia-builder/prooflens) is available. A final screen recording is still required. Do not submit invented links.
 
 The frontend seller is a deterministic fixture. There is no real payment,
 refund, escrow, source-content retrieval, factual-accuracy assessment or independent
@@ -64,7 +64,7 @@ or retained evidence; pricing is not validated.
 
 ## Final checklist
 
-- Public repository URL, with Lucid attribution and licenses retained.
+- [x] [Public GitHub repository](https://github.com/kaylia-builder/prooflens), with Lucid attribution and license notices retained.
 - [x] [Public HTTPS workbench](https://prooflens.jwu326720.workers.dev) and [prepared Agent Card](https://prooflens.jwu326720.workers.dev/agent-cards/74a4f6bc-3575-44d7-8447-7d87ffea580e.json).
 - [x] Testnet Agent Token ID **1770**, token address `JyP9YJYNJTC6BPuSRY5yV`; [registration verified](agent-registration.md).
 - [x] Real finalized RegisterData transaction and [explorer URL](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=047d487df4a5e1b060e1f34c851de0cfbafcc3d6afba0790159317135be088f1).
