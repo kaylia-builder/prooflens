@@ -43,7 +43,8 @@ npm run start:lucid
 
 ## 公开部署与 Agent 注册
 
-当前提供 Node 服务和 Dockerfile；本次尚未创建公共仓库或托管服务。
+当前公网版本已部署到 [Cloudflare Workers + D1](cloudflare/setup.md)，
+源码位于 https://github.com/kaylia-builder/prooflens。以下 Docker 流程是可选的本地托管路径。
 部署需要公开 HTTPS 域名、持久磁盘、单副本，以及到官方 MCP/测试网 RPC 的出站网络。
 
 ```bash
@@ -71,7 +72,8 @@ docker run --rm -p 4174:4174 -v prooflens-data:/data \
 
 卖家是浏览器内确定性 fixture；未接入支付、退款、来源真实性核实或双方独立身份认证。
 单订单令牌管理双方演示操作，协调服务签名不是双方不可抵赖签名。
-生产密钥管理、多进程事务存储、公开发布与实际链上操作尚需完成。
+公网演示使用 D1 持久化；公开发布、真实测试网存证、Agent 注册与完整 Badge 核验均已完成。
+生产密钥管理、双方独立权限和生产身份核验仍需进一步实施。
 
 资料：[Agent Registry](https://docs.concordium.com/en/mainnet/how-to/integrations/agent-registry.html)、
 [官方 MCP](https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/mcp-service.html)、

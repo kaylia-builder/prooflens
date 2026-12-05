@@ -1,0 +1,106 @@
+{
+  "payload": {
+    "version": "prooflens-assurance/0.1",
+    "orderId": "d710fa0d-70e8-4436-bb5d-6cd470cd0b70",
+    "contract": {
+      "topic": "Agent commerce research",
+      "minimumSources": 3,
+      "publishedOnOrAfter": "2026-11-01"
+    },
+    "contractHash": "05a61324bcc78332f52355b643c22cf7be6dd53ae67cd10afaf1d54228136cd9",
+    "state": "ACCEPTED",
+    "events": [
+      {
+        "sequence": 1,
+        "at": "2026-12-05T15:16:20.958Z",
+        "type": "CONTRACT_AGREED",
+        "previousHash": null,
+        "details": {
+          "contractHash": "05a61324bcc78332f52355b643c22cf7be6dd53ae67cd10afaf1d54228136cd9"
+        }
+      },
+      {
+        "sequence": 2,
+        "at": "2026-12-05T15:16:21.238Z",
+        "type": "REPORT_DELIVERED",
+        "previousHash": "f4dfbd36de27234c9af331a058546774d71f8c97176c033fa890a48b6d86c4a9",
+        "details": {
+          "report": {
+            "title": "Initial research report",
+            "summary": "This demo delivery contains one outdated source so the acceptance check can detect the mismatch.",
+            "sources": [
+              {
+                "url": "https://example.com/research/1",
+                "publishedOn": "2026-10-31"
+              }
+            ]
+          },
+          "reportHash": "e0b903a48c199ae3541b643adf86362f7fea1a915e4e6b08085aeda50aff2d18",
+          "assessment": {
+            "accepted": false,
+            "reasons": [
+              "INSUFFICIENT_DISTINCT_SOURCES",
+              "SOURCE_TOO_OLD"
+            ],
+            "distinctSources": 1
+          }
+        }
+      },
+      {
+        "sequence": 3,
+        "at": "2026-12-05T15:16:21.482Z",
+        "type": "REWORK_REQUESTED",
+        "previousHash": "13c09d06a4b5175e9e4fb33f0c8b69fd958509d5de9b96a2888e9f822f409ef2",
+        "details": {
+          "reasons": [
+            "INSUFFICIENT_DISTINCT_SOURCES",
+            "SOURCE_TOO_OLD"
+          ]
+        }
+      },
+      {
+        "sequence": 4,
+        "at": "2026-12-05T15:16:21.730Z",
+        "type": "REWORK_DELIVERED",
+        "previousHash": "ca0ba55ecec2b2d7282677019de9b44c436f2e2138d04c084a6ceac29865a292",
+        "details": {
+          "report": {
+            "title": "Revised research report",
+            "summary": "The seller supplied the required sources with declared publication dates in the agreed range.",
+            "sources": [
+              {
+                "url": "https://example.com/research/1",
+                "publishedOn": "2026-11-01"
+              },
+              {
+                "url": "https://example.com/research/2",
+                "publishedOn": "2026-11-01"
+              },
+              {
+                "url": "https://example.com/research/3",
+                "publishedOn": "2026-11-01"
+              }
+            ]
+          },
+          "reportHash": "4facb154070ce2ca2d56e46d107561a609961e549934d722ad6f3777bd509b56",
+          "assessment": {
+            "accepted": true,
+            "reasons": [],
+            "distinctSources": 3
+          }
+        }
+      }
+    ],
+    "boundaries": {
+      "payment": "NOT_CONNECTED",
+      "fundsMoved": false,
+      "concordium": "VERIFY_SEPARATE_CHAIN_CONFIRMATION",
+      "chainAttestationIncluded": false,
+      "signer": "COORDINATOR_PERSISTED_KEY",
+      "counterpartyIdentity": "UNVERIFIED_DEMO",
+      "validation": "DECLARED_SOURCE_METADATA_ONLY"
+    }
+  },
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAsdzr8KIoC9nfmjCksav0l7bFIeR2ROiPSFayLpnHVkA=\n-----END PUBLIC KEY-----\n",
+  "signature": "tfrJq245d89V31AGqQPXwMUo8LJe4shqRcMB88a2EN3zKKpRKzcOyg9VG69xOtHIBS5cHj5RY6ptfhYhfCiBAA=="
+}

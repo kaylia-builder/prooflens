@@ -14,7 +14,9 @@
     "demo:lucid": "node scripts/lucid-demo.mjs",
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
     "dev:cloudflare": "wrangler dev",
-    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy"
+    "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
+    "build:pages": "node scripts/build-pages.mjs",
+    "deploy:pages": "npm run build:pages && wrangler pages deploy --cwd cloudflare/pages"
   },
   "engines": {
     "node": ">=20"

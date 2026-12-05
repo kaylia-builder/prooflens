@@ -201,3 +201,34 @@ Every reload rechecks the server. Identity queries no longer block order startup
 38 tests pass, including a deliberately stalled verifier and an invalid saved
 Card result that cannot enable the confirmed state. Existing design gate findings
 remain open; no new gate pass is claimed.
+
+
+## Professional Pages entrance and product film — 2026-12-05
+
+The public entrance is https://prooflens-agents.pages.dev. Home, PWA assets and
+dynamic APIs return 200. The real public full workflow passed through the gateway:
+create, failed delivery, one rework, accepted delivery, restored proof, Ed25519
+signature, anchor manifest, management-token denial and cross-origin rejection.
+The full Badge verifies on the new origin with verified=true, badge_valid=true,
+issues=[]. Its coordinator public key matches the existing backend.
+
+Pages uses a fixed-origin gateway without a coordinator secret or D1 binding.
+Existing immutable registered Card URLs remain served by the original Worker.
+Its canonical URL now points to Pages for future Card drafts. 39 tests pass.
+
+An 84-second 1920x1080/30fps English product introduction now uses real workbench
+screenshots, native motion annotations and labelled workflow illustrations based
+on exported public API results. It is not a continuous screen recording. Seller
+fixtures, declared-metadata checks and absent payments remain explicit. A
+historical finalized anchor is distinguished from the new demo order.
+
+The new-domain MP4 passed all 14 technical checks, including complete decoding
+of 2520 frames and AAC audio, and first/middle/final seek decoding. File SHA-256:
+9471355d0d9a8f94412d80cfbe48f4db5bbe235d5a086a9b7ad5cd481b5df5b4.
+The preceding revision's native MP4 playback reached ended 84.01s with no media
+error and replayed from 0.021s. New revision review covers changed URL frames;
+subjective narration quality and full synchronized auditory review remain
+not_run. Existing frontend design-gate findings remain open.
+
+Public video: https://prooflens-agents.pages.dev/workbench/demo/prooflens-introduction-v2.mp4
+The final hackathon form has not been submitted.

@@ -84,7 +84,8 @@ entrypoint handler。它不启动监听端口。`start:lucid` 启动 `127.0.0.1:
 - `accessToken` 是单订单管理令牌，演示客户端模拟买卖双方，并未实施双方独立身份与权限。
   不要公开分享令牌。服务默认只监听 loopback，响应禁止缓存，请求体上限 100 KB。
 - 所有 entrypoint 当前免费。没有真实收款或退款。现已实现钱包辅助的测试网摘要存证与
-  Registry 注册准备，但本次没有项目钱包，因此尚未执行实际链上注册或存证。
+  Registry 注册和 Badge 核验；真实测试网交易已完成，见 `testnet-anchor.md`、
+  `agent-registration.md` 和 `badge-upgrade.md`。
   fixture 使用 `example.com`，未抓取来源内容；声明日期可被卖家伪造。
 
 ## 依赖与源码依据
@@ -107,7 +108,7 @@ Lucid 采用 MIT 许可，保留安装包中的许可证。
 
 ## 接下来优先做
 
-1. 完成项目钱包设置，执行实际测试网存证，并公开部署 Agent Card 后执行注册。
+1. 已完成公开部署、钱包设置、真实测试网存证、Agent 注册和完整 Badge 核验。
 2. 分离买家/卖家身份和权限，改用多进程事务存储和生产密钥管理。
    Lucid 自带的 ERC-8004 身份能力不等同于 Concordium 注册。
 3. 增加独立的卖家 Agent，通过 HTTP 完成重做；当前卖家由确定性 fixture 模拟。

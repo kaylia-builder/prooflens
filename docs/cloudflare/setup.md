@@ -117,3 +117,23 @@ The signed registration used the browser-generated Card ending
 8350ebbc-ff90-46b7-a51c-bb9e7110b72c.json, superseding the earlier unsigned test
 draft above. See [registration evidence](../agent-registration.md). Full Badge
 binding remains pending.
+
+
+## Professional public entrance — 2026-12-05
+
+The public entrance is https://prooflens-agents.pages.dev. The shorter
+prooflens.pages.dev was already in use by an unrelated AI-detection service.
+Pages serves the same static workbench and a fixed-origin API gateway to the
+original prooflens Worker. The gateway retains same-origin mutation checks,
+strips browser cookies, refuses upstream redirects and never accepts an arbitrary
+proxy destination. It has no coordinator secret or D1 binding.
+
+The original Worker retains its signing key and D1 database. Its PUBLIC_BASE_URL
+now points to Pages for future cards. Existing immutable on-chain Card URLs remain
+available at their original addresses. The complete Badge can still be verified.
+
+Build with npm run build:pages, deploy with npm run deploy:pages. The Pages config
+is cloudflare/pages/wrangler.jsonc. Pages commands require pages:write; no billing
+scope was requested. On Wrangler versions that try to delegate initial Pages
+creation to Workers, explicitly opt out once when creating the intended
+pages.dev project. Existing Pages project deployments then use their own config.

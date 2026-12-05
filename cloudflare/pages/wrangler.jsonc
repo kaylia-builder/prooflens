@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "prooflens-agents",
+  "pages_build_output_dir": "../../dist/pages-public",
+  "compatibility_date": "2026-12-05",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "fetch_redirect_error",
+    "global_fetch_strictly_public"
+  ]
+}

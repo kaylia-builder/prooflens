@@ -1,6 +1,9 @@
-# ProofLens — three-minute demo
+# ProofLens — optional live walkthrough
 
-Use the live English workbench at `https://prooflens.jwu326720.workers.dev/?lang=en`.
+The main submission presentation is now the page-led [product film](product-film.md).
+This script is retained for an optional interactive walkthrough.
+
+Use the live English workbench at `https://prooflens-agents.pages.dev/?lang=en`.
 Start a fresh demo order for English report content. Existing signed orders retain
 their original text and evidence hash. A language switch changes the interface only.
 
@@ -49,8 +52,9 @@ registered bytes against the official testnet node.”
 
 The existing anchor is finalized (see `testnet-anchor.md`). Agent Token ID 1770
 is Active (see `agent-registration.md`). Show those actual records rather than
-waiting for a new transaction during the recording. The full badge remains a
-separate official-checker verdict; do not call it verified before it passes.
+waiting for a new transaction during the recording. The full Badge now passes the official checker (`badge_valid: true`, no issues).
+The current Card is 093f1290-ecee-4067-9d38-95ba70f43653. This testnet
+conformance result does not establish production human identity verification.
 
 ## 2:50–3:00 — Next milestone
 

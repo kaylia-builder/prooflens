@@ -1,7 +1,8 @@
 # ProofLens MVP
 
-Live workbench: [ProofLens on Cloudflare](https://prooflens.jwu326720.workers.dev).
+Live workbench: [ProofLens on Cloudflare](https://prooflens-agents.pages.dev).
 English/中文, PWA installation, Lucid APIs and persistent D1 order storage are live.
+[Watch the 84-second product video](https://prooflens-agents.pages.dev/workbench/demo/prooflens-introduction-v2.mp4).
 Agent Registry registration is verified: testnet Token ID **1770**, status **Active**.
 The official checker also confirms the full Badge (`badge_valid: true`, no issues).
 See [the registration record](docs/agent-registration.md) and [Badge verification](docs/badge-upgrade.md).
