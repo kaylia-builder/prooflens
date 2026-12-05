@@ -177,3 +177,13 @@ Published https://github.com/kaylia-builder/prooflens after scanning the source
 for private-key blocks and GitHub credentials; excluded .dev.vars, .prooflens,
 Wrangler state and local artifacts. The English demo script uses the public
 workbench and actual chain records. A final video recording remains outstanding.
+
+## Badge confirmation UX — 2026-12-05
+
+Added a three-step connection / approval / confirmation interface, automatic
+preparation, bounded read-only verification polling, a visible success card and
+a cancellable five-second return. Workbench return verifies the Card again.
+37 tests passed. A 390 px public-page screenshot exposed a global section-height
+conflict, fixed with a task-panel override. A separate success-state visual fixture
+is explicitly marked simulated and does not represent an on-chain Badge verdict.
+Previous design-gate findings remain open; this change does not claim a gate pass.

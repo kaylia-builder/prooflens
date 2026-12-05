@@ -23,3 +23,18 @@ wrong entrypoints/contracts. Full suite: 33 passed. The on-chain metadata update
 and final Badge verdict are pending the owner's signature.
 
 [Official badge requirements](https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html).
+
+## Guided confirmation flow
+
+Wallet connection now displays an explicit connected state and automatically
+prepares the Card. Wallet approval remains a deliberate button action. After
+submission, the page polls the official verifier every two seconds for a bounded
+period. It only shows Badge confirmed after verified=true; failed/pending checks,
+rejected signatures and offline sessions never trigger success or navigation.
+Progress is stored for restoration after refresh. On success, a five-second
+countdown returns to /?badgeCard=<id>#wallet, where the workbench re-verifies the
+server result before showing a confirmed badge. Stay here cancels the redirect.
+
+Controller tests cover automatic preparation, explicit signing, false-to-true
+verification, countdown/return, canceled signatures, restored pending updates,
+verification errors, offline pause and untrusted URL parameters. 37 tests passed.

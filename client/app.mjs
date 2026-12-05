@@ -266,6 +266,21 @@ async function boot() {
     config = await api("/api/config");
     text("persistence-state", config.persistenceBackend === "d1" ? "订单保存在云数据库，签名密钥由服务端配置" : config.persistent ? "订单与签名密钥已启用本地持久化" : "当前会话使用临时存储");
     if (!config.publicBaseUrl) text("registration-note", "当前为本地运行。钱包连接与摘要存证可用；注册资料需公开 HTTPS 部署。");
+    const badgeCard = new URLSearchParams(location.search || "").get("badgeCard");
+    if (badgeCard && /^[a-f0-9-]{36}$/i.test(badgeCard)) {
+      try {
+        const result = await api("/api/badge/verify", { id: badgeCard });
+        if (result.verified === true) {
+          draft = { id: badgeCard };
+          text("registration-tag", "Badge 已确认"); $("registration-tag").classList.add("good");
+          $("registration-result").hidden = false;
+          $("token-id").value = String(result.verdict.token_id);
+          $("card-url").href = result.verdict.agent_uri;
+          text("registration-note", "官方检查器已核验当前 Agent、持有人与公开资料。");
+          message("registration-status", "Badge 已确认。你可以继续使用工作台。");
+        } else message("registration-status", "Badge 尚未核验通过，请返回确认页面检查。", true);
+      } catch (error) { message("registration-status", explain(error), true); }
+    }
     const previous = localStorage.getItem(storageKey);
     if (previous) {
       try {

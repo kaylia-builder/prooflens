@@ -1,4 +1,8 @@
 export const translations = {
+  "Badge 已确认": "Badge confirmed",
+  "官方检查器已核验当前 Agent、持有人与公开资料。": "The official checker verified the current Agent, owner and public Card.",
+  "Badge 已确认。你可以继续使用工作台。": "Badge confirmed. Your workbench is ready to use.",
+  "Badge 尚未核验通过，请返回确认页面检查。": "The badge is not verified yet. Return to the confirmation page to check.",
   "安装": "Install",
   "当前离线。显示的订单和确认可能已过期；签名、提交和链上查询已禁用。": "Offline. Displayed orders and confirmations may be outdated. Signing, submission and chain queries are disabled.",
   "当前离线，请恢复网络后重试。": "You are offline. Reconnect and try again.",
